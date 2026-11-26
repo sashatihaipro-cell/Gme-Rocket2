@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Космический рывок</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-header">
+      <h1>Космический рывок</h1>
+    </header>
+
+    <div class="game-stage">
+      <canvas id="game-canvas" aria-label="Игровое поле"></canvas>
+
+      <div id="game-ui" class="game-ui">
+        <div id="score-display" class="score-display hidden">0</div>
+        <div id="coins-display" class="coins-display hidden">🪙 <span id="coins-count">0</span></div>
+        <div id="lives-display" class="lives-display hidden">❤️❤️❤️</div>
+        <div id="effects-display" class="effects-display"></div>
+
+        <div id="laser-hud" class="laser-hud">
+          <div class="laser-label">🔥 SUPER LASER <span id="laser-percent">100%</span></div>
+          <div class="laser-bar"><div id="laser-fill" class="laser-fill"></div></div>
+        </div>
+
+        <button id="laser-button" class="laser-button hidden" type="button" aria-label="Супер-лазер">🔥</button>
+
+        <div id="level-display" class="level-display hidden">🌍 Уровень 1 · Орбита Земли</div>
+        <div id="level-banner" class="level-banner"></div>
+
+        <div id="overlay" class="overlay">
+          <section id="start-panel" class="panel">
+            <div id="menu-main" class="menu-view">
+              <h2 class="menu-title">🚀 Космический рывок</h2>
+              <button id="play-button" class="menu-button" type="button">ИГРАТЬ</button>
+              <button id="upgrades-button" class="menu-button" type="button">УЛУЧШЕНИЯ</button>
+              <button id="settings-button" class="menu-button" type="button">НАСТРОЙКИ</button>
+              <p class="best-line">🏆 Рекорд: <span id="best-start">0</span></p>
+              <p class="best-line">📈 Лучший уровень: <span id="best-level-start">🌍 Орбита Земли</span></p>
+              <p class="best-line">🪙 В копилке: <span id="coins-total-start">0</span></p>
+              <p class="level-path">🌍 Орбита Земли → 🌙 Луна → 🔴 Марс → 🪐 Сатурн → 🌌 Глубокий космос</p>
+              <p class="menu-hint"><span class="key">ПРОБЕЛ</span>/<span class="key">↑</span> — рывок · <span class="key">ENTER</span> — 🔥 лазер · <span class="key">P</span> — пауза</p>
+            </div>
+
+            <div id="menu-settings" class="menu-view hidden">
+              <h2>⚙️ Настройки</h2>
+              <div class="setting-row">
+                <span>Звуки</span>
+                <button id="sound-toggle" class="toggle-button" type="button">ВКЛ</button>
+              </div>
+              <div class="setting-row">
+                <span>Музыка</span>
+                <button id="music-toggle" class="toggle-button" type="button">ВКЛ</button>
+              </div>
+              <div class="setting-row">
+                <label for="volume-slider">Громкость</label>
+                <input id="volume-slider" type="range" min="0" max="100" step="5">
+                <span id="volume-value" class="volume-value">70%</span>
+              </div>
+              <button id="settings-back" class="menu-button" type="button">НАЗАД</button>
+            </div>
+
+            <div id="menu-upgrades" class="menu-view hidden">
+              <h2>🛠 Улучшения</h2>
+              <p class="best-line">🪙 В копилке: <span id="coins-total-upgrades">0</span></p>
+              <div id="upgrades-list" class="upgrades-list"></div>
+              <button id="upgrades-back" class="menu-button" type="button">НАЗАД</button>
+            </div>
+          </section>
+
+          <section id="gameover-panel" class="panel hidden">
+            <h2>🚀 Ракета повреждена!</h2>
+            <p class="final-score">Счёт: <span id="final-score">0</span></p>
+            <p class="best-line">🏆 Рекорд: <span id="best-end">0</span></p>
+            <p class="best-line">🚀 Долетел: <span id="final-level">🌍 Уровень 1 · Орбита Земли</span></p>
+            <p class="best-line">🪙 За полёт: <span id="coins-run">0</span> · Всего: <span id="coins-total-end">0</span></p>
+            <button id="restart-button" type="button">Играть снова</button>
+            <button id="menu-button" class="secondary" type="button">В меню</button>
+            <p class="hint">Или нажми ПРОБЕЛ</p>
+          </section>
+
+          <section id="pause-panel" class="panel hidden">
+            <div id="pause-main" class="menu-view">
+              <h2>⏸ Пауза</h2>
+              <button id="pause-continue" class="menu-button" type="button">ПРОДОЛЖИТЬ</button>
+              <button id="pause-settings" class="menu-button" type="button">НАСТРОЙКИ</button>
+              <button id="pause-menu" class="menu-button secondary" type="button">МЕНЮ</button>
+              <p class="hint">Или нажми <span class="key">P</span></p>
+            </div>
+
+            <div id="pause-settings-view" class="menu-view hidden">
+              <h2>⚙️ Настройки</h2>
+              <div class="setting-row">
+                <span>Звуки</span>
+                <button id="pause-sound-toggle" class="toggle-button" type="button">ВКЛ</button>
+              </div>
+              <div class="setting-row">
+                <span>Музыка</span>
+                <button id="pause-music-toggle" class="toggle-button" type="button">ВКЛ</button>
+              </div>
+              <div class="setting-row">
+                <label for="pause-volume-slider">Громкость</label>
+                <input id="pause-volume-slider" type="range" min="0" max="100" step="5">
+                <span id="pause-volume-value" class="volume-value">70%</span>
+              </div>
+              <button id="pause-settings-back" class="menu-button" type="button">НАЗАД</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Обычный скрипт с defer: игра запускается даже при открытии файла двойным кликом, без сервера -->
+  <script src="js/game.js" defer></script>
+</body>
+</html>
